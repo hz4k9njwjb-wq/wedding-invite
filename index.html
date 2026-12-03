@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#430d1c">
+<title>Muhammad Nahman & Hiba Janjua — Wedding Invitation</title>
+<style>
+:root{--wine:#430d1c;--wine2:#64182b;--gold:#d8b56b;--cream:#f8f0df;--ink:#2c1118}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#21070e;color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+button,a{font:inherit}
+#intro{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,#76243b 0,#430d1c 48%,#21070e 100%);overflow:hidden}
+.scene{width:min(440px,92vw);text-align:center}
+.kicker{color:var(--gold);letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;margin-bottom:26px}
+.envelope-wrap{perspective:1200px;margin:0 auto 26px;width:min(350px,85vw);height:240px;position:relative;filter:drop-shadow(0 22px 24px #10020899)}
+.envelope{position:absolute;inset:28px 0 0;background:linear-gradient(135deg,#751e36,#4b0d20);border:1px solid #bd9650;border-radius:4px;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#8b3147 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.5%,#68172e 50%,transparent 50.5%);opacity:.9}
+.flap{position:absolute;z-index:3;left:0;top:0;width:100%;height:62%;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(160deg,#8c3047,#581126);border-top:1px solid #d8b56b;transition:transform 1.15s cubic-bezier(.2,.75,.2,1);backface-visibility:hidden}
+.letter{position:absolute;z-index:2;left:8%;width:84%;height:83%;bottom:7px;background:linear-gradient(#fff9ed,#ead9b9);color:#4a1423;padding:25px 12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform 1.25s .45s cubic-bezier(.2,.75,.2,1);box-shadow:0 2px 12px #1c071066}
+.letter small{font:9px Arial,sans-serif;letter-spacing:.22em;color:#966d35;text-transform:uppercase}
+.letter strong{font-size:25px;font-weight:normal;line-height:1.25;margin:12px 0}
+.seal{position:absolute;z-index:5;left:50%;top:52%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f1d99b,#bd8d3c 58%,#79501f);color:#5b1727;border:2px solid #e7cb8d;box-shadow:0 3px 9px #21070e99;font-size:21px;transition:opacity .35s,transform .5s}
+.open .flap{transform:rotateX(180deg)}
+.open .letter{transform:translateY(-112px)}
+.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+.tap{color:var(--gold);font:12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.primary{border:1px solid var(--gold);background:linear-gradient(135deg,#d9b96f,#a87935);color:#3a101b;padding:13px 24px;border-radius:2px;letter-spacing:.12em;text-transform:uppercase;font:11px Arial,sans-serif;cursor:pointer;margin-top:17px}
+#invitation{display:none;min-height:100svh;padding:28px 16px 70px;background:radial-gradient(ellipse at top,#712238,#3b0b19 60%,#21070e);text-align:center}
+#invitation.show{display:block;animation:fade .9s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{max-width:620px;margin:auto;border:1px solid #c8a45d;padding:clamp(25px,6vw,55px) clamp(18px,6vw,58px);position:relative;background:linear-gradient(145deg,#4c1022dd,#310914ee);box-shadow:0 18px 60px #10020877}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:20px}
+.card:before{top:13px;left:15px}.card:after{bottom:13px;right:15px}
+.ornament{color:var(--gold);font-size:23px;letter-spacing:.3em;margin:4px}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e2c985;margin:24px 0}
+h1{font-size:clamp(34px,8vw,55px);font-weight:normal;line-height:1.12;margin:15px 0;color:#f8edda}
+.amp{font-style:italic;color:var(--gold);font-size:.8em}
+.introcopy{font-size:16px;line-height:1.8;color:#f0dfc2;max-width:420px;margin:22px auto}
+.rule{width:75px;height:1px;background:var(--gold);margin:25px auto}
+.details{display:grid;gap:17px;margin:27px 0}
+.detail-label{font:10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d7b66f;margin-bottom:6px}
+.detail-value{font-size:21px;color:#fff2dc}
+.time{font-size:25px;color:var(--gold)}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}
+.actions a,.actions button{display:inline-block;text-decoration:none;border:1px solid var(--gold);padding:12px 16px;color:#f4e4c6;background:transparent;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.note{font:11px Arial,sans-serif;color:#c9ad82;line-height:1.7;margin:30px auto 0;max-width:440px}
+footer{color:#c9ad82;font:10px Arial,sans-serif;letter-spacing:.15em;margin-top:25px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<section id="intro">
+ <div class="scene">
+  <div class="kicker">A celebration of love</div>
+  <div class="envelope-wrap" id="envelopeWrap">
+   <div class="envelope">
+    <div class="letter"><small>You are cordially invited</small><strong>Muhammad Nahman<br><i>&amp;</i><br>Hiba Janjua</strong><small>26 December 2026</small></div>
+    <div class="flap"></div>
+    <div class="seal">N <span style="font-size:12px">&amp;</span> H</div>
+   </div>
+  </div>
+  <div class="tap">An invitation awaits</div>
+  <button class="primary" id="openBtn">Open invitation</button>
+ </div>
+</section>
+<main id="invitation">
+ <div class="card">
+  <div class="ornament">✧ ❧ ✧</div>
+  <div class="eyebrow">With the blessings of our families</div>
+  <p class="introcopy">Together with our families, we joyfully invite you to celebrate the beginning of our forever.</p>
+  <div class="rule"></div>
+  <h1>Muhammad Nahman<br><span class="amp">&amp;</span><br>Hiba Janjua</h1>
+  <div class="eyebrow">Request the pleasure of your company</div>
+  <div class="rule"></div>
+  <div class="details">
+   <div><div class="detail-label">Wedding celebration</div><div class="detail-value">Saturday, 26 December 2026</div></div>
+   <div><div class="detail-label">Time</div><div class="detail-value time">6:00 PM</div></div>
+   <div><div class="detail-label">Venue</div><div class="detail-value">Green Apple Venue</div></div>
+  </div>
+  <div class="actions">
+   <a href="https://www.google.com/maps/search/?api=1&query=Green+Apple+Venue" target="_blank" rel="noopener">Get directions</a>
+   <button id="musicBtn" type="button">Pause music</button>
+  </div>
+  <p class="note">Your presence and prayers will make our celebration even more special.</p>
+  <footer>WITH LOVE · NAHMAN &amp; HIBA</footer>
+ </div>
+</main>
+<script>
+let audioCtx, master, musicOn=false, timer;
+function startMusic(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  if(!audioCtx){
+   audioCtx=new AC(); master=audioCtx.createGain(); master.gain.value=.035; master.connect(audioCtx.destination);
+   // Soft original ambient instrumental tones; no external track or music licence required.
+   const notes=[261.63,329.63,392,493.88,392,329.63];
+   notes.forEach((f,i)=>{
+    const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+    osc.type='sine';osc.frequency.value=f;gain.gain.value=0;
+    osc.connect(gain);gain.connect(master);osc.start();
+    const t=audioCtx.currentTime+i*.0;
+    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.16,t+1.5);
+    let lfo=audioCtx.createOscillator(),lg=audioCtx.createGain();lfo.frequency.value=.08+i*.012;lg.gain.value=1.5;lfo.connect(lg);lg.connect(osc.frequency);lfo.start();
+   });
+   // A gentle repeating arpeggio.
+   let step=0;
+   timer=setInterval(()=>{
+    if(!audioCtx||!musicOn)return;
+    const f=notes[step++%notes.length];
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type='triangle';o.frequency.value=f*2;g.gain.setValueAtTime(.0001,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.025,audioCtx.currentTime+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+1.2);
+    o.connect(g);g.connect(master);o.start();o.stop(audioCtx.currentTime+1.25);
+   },900);
+  }
+  audioCtx.resume();musicOn=true;master.gain.setTargetAtTime(.035,audioCtx.currentTime,.3);
+ }catch(e){}
+}
+function stopMusic(){if(audioCtx){musicOn=false;master.gain.setTargetAtTime(0,audioCtx.currentTime,.2)}}
+document.getElementById('openBtn').addEventListener('click',()=>{
+ document.getElementById('envelopeWrap').classList.add('open');
+ startMusic();
+ setTimeout(()=>{document.getElementById('invitation').classList.add('show');document.getElementById('invitation').scrollIntoView({behavior:'smooth'});},1450);
+});
+document.getElementById('musicBtn').addEventListener('click',e=>{
+ if(musicOn){stopMusic();e.target.textContent='Play music'}else{startMusic();e.target.textContent='Pause music'}
+});
+</script>
+</body>
+</html>
